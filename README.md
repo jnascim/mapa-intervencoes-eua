@@ -4,9 +4,13 @@ Mapa-múndi animado, em português, das incursões, bombardeios e participaçõe
 
 O número 120 é a contagem de registros deste mapa, não um total oficial. Guerras aéreas longas aparecem como campanhas, com destaque para episódios marcantes.
 
+![Mapa-múndi das intervenções militares dos EUA, com linha do tempo e painel lateral, em dezembro de 2026](mapa-intervencoes-16x9.png)
+
 ## Arquivos
 
 - `mapa/index.html`: página, estilos e código da animação, sem bibliotecas externas
+- `mapa/16x9.html`: versão em tela única, no formato 16:9, para apresentações
+- `mapa-intervencoes-16x9.png`: imagem da versão 16:9 em 4K (3840 × 2160)
 - `mapa/eventos.js`: os registros, com datas, coordenadas, tipo, parceiros, descrição e fonte
 - `mapa/mundo.json`: contornos dos países, já projetados
 - `scripts/gerar_mundo.py`: gera `mundo.json` a partir do world-atlas
@@ -17,7 +21,7 @@ O número 120 é a contagem de registros deste mapa, não um total oficial. Guer
 python3 -m http.server 8347 --directory mapa
 ```
 
-Depois, abra http://localhost:8347. Abrir o `index.html` direto do disco não funciona, porque o navegador bloqueia a leitura de `mundo.json`.
+Depois, abra http://localhost:8347 para o mapa completo ou http://localhost:8347/16x9.html para a versão 16:9. Nela, clique no mapa ou use a barra de espaço para pausar, e acrescente `#fim` ao endereço para abrir parada na última data. Abrir os arquivos direto do disco não funciona, porque o navegador bloqueia a leitura de `mundo.json`.
 
 ## Refazer o mapa-base
 
