@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Intervenções militares dos EUA em 16:9</title>
+<meta name="claude:search" content="Versão em tela única, no formato 16:9, do mapa-múndi animado das intervenções militares dos Estados Unidos entre 2001 e 2026. Mostra título, legenda, mapa, linha do tempo por governo e um painel com a ação mais recente e as que estão em curso. Clique no mapa ou use a barra de espaço para pausar. Serve para apresentação, slide ou gravação de tela.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+/* 1rem = 1% da largura do quadro: tudo cresce e encolhe junto, sempre em 16:9 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d8d4,#3c3c3b);--land:light-dark(#e6e4dd,#2d2d2b);--hit:light-dark(#cbc7ba,#45433e);--on:light-dark(#a8a291,#67635a);--b:light-dark(#f47230,#e76624);--g:light-dark(#257de0,#338ced);--a:light-dark(#00b894,#00a888);font-size:min(1vw,1.77778vh)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.4 Archivo,"Helvetica Neue",Arial,sans-serif;display:grid;place-items:center;overflow:hidden}
+#quadro{width:100rem;height:56.25rem;padding:1.7rem 2.2rem 1.2rem;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 19rem;column-gap:2rem}
+header{grid-column:1/-1}
+h1{font-size:3.6rem;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 .5rem}
+header p{font-size:1.1rem;white-space:nowrap;margin:0 0 .8rem}
+#filtros{display:flex;gap:.6rem;margin-bottom:.8rem}
+button{font:inherit;font-size:1.1rem;color:var(--ink);background:var(--bg);border:.08rem solid var(--ink);border-radius:.4rem;padding:.45rem 1rem;cursor:pointer}
+button[aria-pressed=false]{border-color:var(--line)}button.t[aria-pressed=false]{opacity:.5;text-decoration:line-through}#soj[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:.2rem solid var(--g);outline-offset:.1rem}
+.k{width:1em;height:1em;margin-right:.5em;vertical-align:-.13em;overflow:visible;flex:none}
+#mapa{position:relative;border-block:.08rem solid var(--line);cursor:pointer}
+#svg{position:absolute;inset:0;width:100%;height:100%}
+#paises path{fill:var(--land);stroke:var(--bg);stroke-width:.4;transition:fill .4s}#paises .hit{fill:var(--hit)}#paises .on{fill:var(--on)}
+#data{position:absolute;left:0;bottom:.8rem;line-height:1.1;pointer-events:none}
+#data b{display:block;font-size:2.3rem;font-weight:800;letter-spacing:-.02em}#data span{font-size:1.15rem;font-weight:500}
+.m{opacity:0}.m.past{opacity:.55}.m.past .j{opacity:.35}.m.on{opacity:1}
+.m .f{stroke:var(--bg);stroke-width:1.2}.m .j{fill:none;stroke:var(--ink);stroke-width:1.4}
+.b{fill:var(--b)}.g{fill:var(--g)}.a{fill:var(--a)}
+.m .p{fill:none;stroke-width:1;opacity:0}.p.b{stroke:var(--b)}.p.g{stroke:var(--g)}.p.a{stroke:var(--a)}
+@media(prefers-reduced-motion:no-preference){.m.novo .p{animation:onda .9s ease-out 2}.m.on.longo .p{animation:onda 2.6s ease-out infinite}}
+@keyframes onda{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+aside{grid-row:2/4;grid-column:2;padding-top:.3rem;font-size:.92rem;line-height:1.4;overflow:hidden}
+aside h2{font-size:1.2rem;line-height:1.2;margin:.15rem 0 .4rem}aside p{margin:0 0 .5rem}aside a{color:inherit;text-underline-offset:.2em}
+.soft{color:var(--soft)}
+/* altura fixa: cabe a ficha mais longa, e a lista abaixo nunca muda de lugar */
+#ficha{height:16.6rem}
+#curso{border-top:.08rem solid var(--line);margin-top:.5rem;padding-top:.7rem}
+ul{list-style:none;margin:.4rem 0 0;padding:0;font-size:.85rem;line-height:1.3}li{padding:.1rem 0;display:flex}li .k{margin-top:.1em}
+#tempo{padding-top:.7rem}
+#gov,#anos{position:relative;margin-inline:.55rem}
+#gov{height:1.5rem}#gov span{position:absolute;top:0;bottom:0;border-left:.08rem solid var(--soft);padding-left:.4rem;font-size:1rem;overflow:hidden;white-space:nowrap}
+#anos{height:1.4rem;color:var(--soft)}#anos span{position:absolute;transform:translateX(-50%)}
+#t{-webkit-appearance:none;appearance:none;display:block;width:100%;height:1.6rem;margin:0;background:none;cursor:pointer}
+#t::-webkit-slider-runnable-track{height:.55rem;border-radius:1rem;background:linear-gradient(90deg,var(--ink) var(--x,0%),var(--line) 0)}
+#t::-webkit-slider-thumb{-webkit-appearance:none;width:1.1rem;height:1.1rem;margin-top:-.275rem;border-radius:50%;background:var(--ink)}
+#t::-moz-range-track{height:.55rem;border-radius:1rem;background:linear-gradient(90deg,var(--ink) var(--x,0%),var(--line) 0)}
+#t::-moz-range-thumb{width:1.1rem;height:1.1rem;border:0;border-radius:50%;background:var(--ink)}
+</style>
+</head>
+<body>
+<main id="quadro">
+<header>
+<h1>120 intervenções militares dos EUA no século XXI</h1>
+<p>Incursões, bombardeios e participações em operações conjuntas, de janeiro de 2001 a 28 de dezembro de 2026. O país escurece enquanto há ação em curso e permanece marcado depois dela.</p>
+<div id="filtros" role="group" aria-label="Tipos de ação"></div>
+</header>
+<div id="mapa" title="Clique para pausar ou continuar"><svg id="svg" viewBox="105 14 825 443" role="img" aria-label="Mapa-múndi animado das ações militares dos EUA"><g id="paises"></g><g id="marcas"></g></svg><div id="data"><b id="mes">jan 2001</b><span id="pres"></span></div></div>
+<aside><div id="ficha"></div><div id="curso"></div></aside>
+<div id="tempo"><div id="gov" aria-hidden="true"></div><input type="range" id="t" min="0" max="1000" step="any" value="0" aria-label="Linha do tempo"><div id="anos" aria-hidden="true"></div></div>
+</main>
+<script src="eventos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',DIA=864e5;
+const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),T0=D('2001-01-01'),T1=D('2026-12-28');
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const TIPO={b:'Bombardeio',g:'Incursão terrestre',a:'Apoio e desdobramento'};
+const FORMA={b:'<circle r="5.5" class="f b"/>',g:'<path d="M0-6.6 6.4 5H-6.4Z" class="f g"/>',a:'<rect x="-4.7" y="-4.7" width="9.4" height="9.4" class="f a"/>'};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const ic=k=>`<svg class="k" viewBox="-7 -7 14 14" aria-hidden="true">${FORMA[k]}</svg>`;
+const proj=(lo,la)=>{const l=lo*Math.PI/180,p=la*Math.PI/180,q=p*p,r=q*q;return[500+182.8*l*(.8707-.131979*q+r*(-.013791+r*(.003971*q-.001529*r))),250-182.8*p*(1.007226+q*(.015085+r*(-.044475+.028874*q-.005916*r)))]};
+const E=EVENTOS.map(([ini,fim,la,lo,cc,lug,tp,par,nome,txt,src])=>{const s=D(ini),w=src.startsWith('http');return{ini,fim,cc,lug,tp,par,nome,txt,s,f:fim==='+'?Infinity:fim?D(fim):s,p:proj(lo,la),url:w?src:'https://en.wikipedia.org/wiki/'+encodeURIComponent(src.replace(/ /g,'_')),fonte:w?new URL(src).hostname.replace('www.',''):'Wikipédia (en)'}}).sort((a,b)=>a.s-b.s);
+const dia=s=>`${+s.slice(8)} ${MES[s.slice(5,7)-1]} ${s.slice(0,4)}`;
+const per=e=>e.fim==='+'?`desde ${dia(e.ini)}`:e.fim?`${dia(e.ini)} a ${dia(e.fim)}`:dia(e.ini);
+const GOV=[['2001-01-01','Clinton'],['2001-01-20','G. W. Bush'],['2009-01-20','Obama'],['2017-01-20','Trump'],['2021-01-20','Biden'],['2025-01-20','Trump']];
+const pc=t=>(t-T0)/(T1-T0)*100,liga={b:1,g:1,a:1},paths={};
+let soJ=false,agora=T0,toca=false,ant=0,ult,lista;
+const vis=e=>liga[e.tp]&&(!soJ||e.par);
+E.forEach(e=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','m'+(e.f-e.s>60*DIA?' longo':''));g.setAttribute('transform',`translate(${e.p}) scale(.95)`);g.innerHTML=`<circle r="6" class="p ${e.tp}"/>${e.par?'<circle r="9" class="j"/>':''}${FORMA[e.tp]}`;$('marcas').append(g);e.el=g});
+function pinta(novos){
+  const on=new Set,hit=new Set;
+  for(const e of E){const v=vis(e)&&e.s<=agora,at=v&&agora<=Math.max(e.f,e.s+75*DIA),c=e.el.classList;
+    if(!v)c.remove('novo');else if(at&&novos&&!e.v)c.add('novo');
+    c.toggle('on',!!at);c.toggle('past',!!v&&!at);e.v=v;
+    if(v&&e.cc){hit.add(e.cc);if(at)on.add(e.cc)}}
+  for(const id in paths)paths[id].forEach(p=>p.setAttribute('class',on.has(id)?'on':hit.has(id)?'hit':''));
+  const d=new Date(agora);$('mes').textContent=`${MES[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  $('pres').textContent='Governo '+GOV.filter(g=>D(g[0])<=agora).pop()[1];
+  $('t').value=pc(agora)*10;$('t').style.setProperty('--x',pc(agora)+'%');$('t').setAttribute('aria-valuetext',$('mes').textContent);
+  const L=E.filter(e=>vis(e)&&e.s<=agora),u=L[L.length-1];
+  if(u!==ult){ult=u;$('ficha').innerHTML=u?`<div class="soft">${per(u)}</div><h2>${esc(u.nome)}</h2><p>${ic(u.tp)}${TIPO[u.tp]} · ${esc(u.lug)}</p><p>${esc(u.txt)}</p>${u.par?`<p><b>Com:</b> ${esc(u.par)}</p>`:''}<a href="${esc(u.url)}">Fonte: ${esc(u.fonte)}</a>`:''}
+  const C=L.filter(e=>agora<=e.f&&e.f>e.s),h=`<b>Em curso nesta data: ${C.length}</b><ul>${C.map(e=>`<li>${ic(e.tp)}<span>${esc(e.nome)}</span></li>`).join('')}</ul>`;
+  if(h!==lista)$('curso').innerHTML=lista=h;
+}
+$('gov').innerHTML=GOV.slice(1).map((g,i,a)=>{const x=pc(D(g[0]));return`<span style="left:${x}%;width:${(a[i+1]?pc(D(a[i+1][0])):100)-x}%">${g[1]}</span>`}).join('');
+$('anos').innerHTML=[2001,2006,2011,2016,2021,2026].map(a=>`<span style="left:${pc(D(a+'-01-01'))}%">${a}</span>`).join('');
+$('filtros').innerHTML=Object.keys(TIPO).map(k=>`<button class="t" data-k="${k}" aria-pressed="true">${ic(k)}${TIPO[k]}</button>`).join('')+'<button id="soj" aria-pressed="false"><svg class="k" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Só operações conjuntas</button>';
+$('filtros').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id)b.setAttribute('aria-pressed',soJ=!soJ);else b.setAttribute('aria-pressed',!!(liga[b.dataset.k]^=1));pinta(false)};
+/* animação: cerca de 75 s */
+function passo(t){if(!toca)return;agora=Math.min(T1,agora+Math.max(0,Math.min(100,t-ant))*(T1-T0)/75e3);ant=t;pinta(true);if(agora<T1)requestAnimationFrame(passo);else toca=false}
+const vai=()=>{if(agora>=T1)agora=T0;toca=true;ant=performance.now();requestAnimationFrame(passo)},alterna=()=>toca?toca=false:vai();
+$('mapa').onclick=alterna;
+addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();alterna()}});
+$('t').oninput=()=>{toca=false;agora=T0+$('t').value/1000*(T1-T0);pinta(true)};
+/* #fim abre parado na última data */
+const fim=location.hash==='#fim'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fim)agora=T1;pinta(false);
+fetch('mundo.json').then(r=>r.json()).then(M=>{for(const c of M){const p=document.createElementNS(NS,'path');p.setAttribute('d',c.d);$('paises').append(p);(paths[c.id]??=[]).push(p)}pinta(false);if(!fim)vai()}).catch(()=>$('mes').textContent='Mapa-base indisponível');
+}
+</script>
+</body>
+</html>
