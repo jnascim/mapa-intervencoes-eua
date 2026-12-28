@@ -32,3 +32,7 @@ python3 scripts/gerar_mundo.py countries-50m.json mapa/mundo.json
 ## Fontes e limites
 
 Cada registro traz o link da sua fonte, em sua maioria a Wikipédia em inglês, além de comunicados militares e imprensa. Nem todos os detalhes dos registros antigos foram conferidos individualmente. As posições são aproximadas. Mapa-base: Natural Earth, via world-atlas.
+
+## Licença
+
+Uso livre sob a [licença MIT](LICENSE), inclusive comercial, desde que o aviso de autoria seja mantido. As páginas citadas como fonte seguem as próprias licenças. Os contornos dos países vêm do Natural Earth, em domínio público, por meio do pacote world-atlas, de licença ISC.
