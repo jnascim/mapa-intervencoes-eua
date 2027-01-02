@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Intervenções militares dos EUA em 16:9</title>
-<meta name="claude:search" content="Versão em tela única, no formato 16:9, do mapa-múndi animado das intervenções militares dos Estados Unidos entre 2001 e 2026. Mostra título, legenda, mapa, linha do tempo por governo e um painel com a ação mais recente e as que estão em curso. Clique no mapa ou use a barra de espaço para pausar. Serve para apresentação, slide ou gravação de tela.">
+<meta name="claude:search" content="Versão em tela única, no formato 16:9, do mapa-múndi animado das intervenções militares dos Estados Unidos entre 2001 e 2027. Mostra título, legenda, mapa, linha do tempo por governo e um painel com a ação mais recente e as que estão em curso. Clique no mapa ou use a barra de espaço para pausar. Serve para apresentação, slide ou gravação de tela.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
 <style>
@@ -54,8 +54,8 @@ ul{list-style:none;margin:.4rem 0 0;padding:0;font-size:.85rem;line-height:1.3}l
 <body>
 <main id="quadro">
 <header>
-<h1>120 intervenções militares dos EUA no século XXI</h1>
-<p>Incursões, bombardeios e participações em operações conjuntas, de janeiro de 2001 a 28 de dezembro de 2026. O país escurece enquanto há ação em curso e permanece marcado depois dela.</p>
+<h1>121 intervenções militares dos EUA no século XXI</h1>
+<p>Incursões, bombardeios e participações em operações conjuntas, de janeiro de 2001 a 1º de janeiro de 2027. O país escurece enquanto há ação em curso e permanece marcado depois dela.</p>
 <div id="filtros" role="group" aria-label="Tipos de ação"></div>
 </header>
 <div id="mapa" title="Clique para pausar ou continuar"><svg id="svg" viewBox="105 14 825 443" role="img" aria-label="Mapa-múndi animado das ações militares dos EUA"><g id="paises"></g><g id="marcas"></g></svg><div id="data"><b id="mes">jan 2001</b><span id="pres"></span></div></div>
@@ -66,7 +66,7 @@ ul{list-style:none;margin:.4rem 0 0;padding:0;font-size:.85rem;line-height:1.3}l
 <script>
 {
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',DIA=864e5;
-const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),T0=D('2001-01-01'),T1=D('2026-12-28');
+const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),T0=D('2001-01-01'),T1=D('2027-01-01');
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const TIPO={b:'Bombardeio',g:'Incursão terrestre',a:'Apoio e desdobramento'};
 const FORMA={b:'<circle r="5.5" class="f b"/>',g:'<path d="M0-6.6 6.4 5H-6.4Z" class="f g"/>',a:'<rect x="-4.7" y="-4.7" width="9.4" height="9.4" class="f a"/>'};

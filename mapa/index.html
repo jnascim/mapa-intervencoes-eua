@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>120 intervenções militares dos EUA no século XXI</title>
-<meta name="claude:search" content="Mapa-múndi animado, em português, das incursões militares, bombardeios e operações conjuntas dos Estados Unidos entre 2001 e 2026. A pessoa dá play numa linha do tempo, aproxima regiões, filtra por tipo de ação e consulta uma tabela com descrição, parceiros e fonte. Visual claro de jornal, com marcadores laranja, azuis e verdes. Também: linha do tempo de guerras, atlas de intervenções.">
+<title>121 intervenções militares dos EUA no século XXI</title>
+<meta name="claude:search" content="Mapa-múndi animado, em português, das incursões militares, bombardeios e operações conjuntas dos Estados Unidos entre 2001 e 2027. A pessoa dá play numa linha do tempo, aproxima regiões, filtra por tipo de ação e consulta uma tabela com descrição, parceiros e fonte. Visual claro de jornal, com marcadores laranja, azuis e verdes. Também: linha do tempo de guerras, atlas de intervenções.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
 <style>
@@ -71,8 +71,8 @@ footer{padding-block:20px 48px}
 </head>
 <body>
 <main class="w">
-<h1>120 intervenções militares dos EUA no século XXI</h1>
-<p>Incursões, bombardeios e participações em operações conjuntas, de janeiro de 2001 a 28 de dezembro de 2026. O país escurece enquanto há ação em curso e permanece marcado depois dela.</p>
+<h1>121 intervenções militares dos EUA no século XXI</h1>
+<p>Incursões, bombardeios e participações em operações conjuntas, de janeiro de 2001 a 1º de janeiro de 2027. O país escurece enquanto há ação em curso e permanece marcado depois dela.</p>
 <div class="row" id="filtros" role="group" aria-label="Tipos de ação"></div>
 <div id="palco">
   <div>
@@ -94,7 +94,7 @@ footer{padding-block:20px 48px}
 
 <div class="nums">
   <div><b>12</b><span>países bombardeados em seu próprio território</span></div>
-  <div><b id="n2"></b><span>das 120 intervenções tiveram participação de outros países ou forças locais</span></div>
+  <div><b id="n2"></b><span>das 121 intervenções tiveram participação de outros países ou forças locais</span></div>
   <div><b>91.340</b><span>ataques declarados pelos EUA em sete zonas de conflito nos 20 anos até 2021, segundo a <a href="https://airwars.org/?p=77885">Airwars</a></span></div>
   <div><b>22.679 a 48.308</b><span>civis provavelmente mortos por esses ataques, na estimativa da mesma organização</span></div>
 </div>
@@ -110,13 +110,13 @@ footer{padding-block:20px 48px}
 
 <h2>Como ler e o que falta</h2>
 <ul>
-<li>O número 120 é a contagem de registros deste mapa, não um total oficial. Uma mesma guerra pode somar vários: a campanha inteira e, à parte, suas principais batalhas e ataques.</li>
+<li>O número 121 é a contagem de registros deste mapa, não um total oficial. Uma mesma guerra pode somar vários: a campanha inteira e, à parte, suas principais batalhas e ataques.</li>
 <li>Não há um ponto para cada bomba. São dezenas de milhares de ataques, por isso guerras aéreas longas aparecem como campanhas, com destaque para batalhas e episódios marcantes. Somar registros não mede intensidade.</li>
 <li>“Bombardeio” inclui aviões, drones, mísseis e artilharia naval, inclusive ações da CIA. “Incursão” inclui invasões e ações de forças especiais. “Apoio” reúne assessoria, logística, evacuações armadas, bloqueios e missões navais.</li>
 <li>O contorno preto indica operação conjunta: outro Estado, aliança ou força local participou ou coordenou a ação.</li>
 <li>Os 12 países são os que tiveram bombardeio em seu território: Afeganistão, Cuba, Equador, Irã, Iraque, Líbia, Nigéria, Paquistão, Iêmen, Síria, Somália e Venezuela. Barcos atacados em águas internacionais não entram na conta.</li>
 <li>Ficam de fora bases sem missão específica, exercícios, ajuda humanitária em desastres, ciberataques, venda de armas e missões iniciadas antes de 2001, como a do Kosovo. Ações secretas não reveladas, por definição, também faltam.</li>
-<li>As posições no mapa são aproximadas, sobretudo em campanhas nacionais. Balanços de vítimas são disputados. Os fatos de dezembro de 2026 são recentes e podem ser corrigidos.</li>
+<li>As posições no mapa são aproximadas, sobretudo em campanhas nacionais. Balanços de vítimas são disputados. Os fatos de dezembro de 2026 e janeiro de 2027 são recentes e podem ser corrigidos.</li>
 </ul>
 <footer class="soft">Fontes ligadas em cada registro. Mapa-base: Natural Earth. Fronteiras simplificadas, sem posição sobre disputas territoriais.</footer>
 </main>
@@ -124,7 +124,7 @@ footer{padding-block:20px 48px}
 <script>
 {
 const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
-const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),T0=D('2001-01-01'),T1=D('2026-12-28'),DIA=864e5;
+const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),T0=D('2001-01-01'),T1=D('2027-01-01'),DIA=864e5;
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const TIPO={b:'Bombardeio',g:'Incursão terrestre',a:'Apoio e desdobramento'};
 const FORMA={b:'<circle r="5.5" class="f b"/>',g:'<path d="M0-6.6 6.4 5H-6.4Z" class="f g"/>',a:'<rect x="-4.7" y="-4.7" width="9.4" height="9.4" class="f a"/>'};

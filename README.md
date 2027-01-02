@@ -1,10 +1,10 @@
-# 120 intervenções militares dos EUA no século XXI
+# 121 intervenções militares dos EUA no século XXI
 
-Mapa-múndi animado, em português, das incursões, bombardeios e participações em operações conjuntas dos Estados Unidos, de janeiro de 2001 a 28 de dezembro de 2026.
+Mapa-múndi animado, em português, das incursões, bombardeios e participações em operações conjuntas dos Estados Unidos, de janeiro de 2001 a 1º de janeiro de 2027.
 
-O número 120 é a contagem de registros deste mapa, não um total oficial. Guerras aéreas longas aparecem como campanhas, com destaque para episódios marcantes.
+O número 121 é a contagem de registros deste mapa, não um total oficial. Guerras aéreas longas aparecem como campanhas, com destaque para episódios marcantes.
 
-![Mapa-múndi das intervenções militares dos EUA, com linha do tempo e painel lateral, em dezembro de 2026](mapa-intervencoes-16x9.png)
+![Mapa-múndi das intervenções militares dos EUA, com linha do tempo e painel lateral, em janeiro de 2027](mapa-intervencoes-16x9.png)
 
 ## Arquivos
 
